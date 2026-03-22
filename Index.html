@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rio Grande Institute | The Bridge at La Linda</title>
+<meta name="description" content="The Rio Grande Institute — steward of the La Linda International Bridge at Heath Canyon, Texas, and advocate for the Big Bend–Río Bravo conservation corridor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand:    #D4C4A0;
+    --rust:    #8B4A2C;
+    --ochre:   #C4883A;
+    --sky:     #7BA8C4;
+    --stone:   #3A3530;
+    --cream:   #F4EDE0;
+    --smoke:   #B8AFA3;
+    --ink:     #1E1A16;
+    --river:   #4A7A8C;
+    --dark:    #14110E;
+    --serif:   'Cormorant Garamond', Georgia, serif;
+    --sans:    'Montserrat', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(20,17,14,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(212,196,160,0.12);
+  }
+  .nav-brand {
+    display: flex; flex-direction: column;
+    text-decoration: none;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--sand);
+    line-height: 1.2;
+  }
+  .nav-sub {
+    font-family: var(--sans);
+    font-size: 0.52rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    opacity: 0.7;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sand); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding-bottom: 8rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 72% 28%, rgba(196,136,58,0.18) 0%, transparent 65%),
+      linear-gradient(
+        to bottom,
+        #1A2535 0%,
+        #2A3A50 12%,
+        #3D556A 22%,
+        #5C7A8A 32%,
+        #7BA8B8 40%,
+        #8BBCC8 46%,
+        #92B4B8 50%,
+        #A8926A 54%,
+        #6B5040 60%,
+        #4A3828 68%,
+        #3A2D22 76%,
+        #221B14 88%,
+        #14110E 100%
+      );
+    z-index: 0;
+  }
+  .mountain-layer {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    z-index: 1;
+  }
+  .mountain-layer svg { display: block; width: 100%; }
+
+  .hero-content {
+    position: relative; z-index: 10;
+    max-width: 820px;
+    padding: 0 3rem;
+  }
+  .hero-overline {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-overline::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--ochre);
+  }
+  .hero-institute {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 1rem;
+  }
+  h1.hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--sand);
+  }
+  .hero-subtitle {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--smoke);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    border: 1px solid rgba(212,196,160,0.4);
+    padding: 0.9rem 2rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .hero-cta:hover {
+    border-color: var(--sand);
+    background: rgba(212,196,160,0.08);
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 7rem 3rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 28px; height: 1px;
+    background: var(--ochre);
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--cream);
+    margin-bottom: 2rem;
+  }
+  h2.section-title em { font-style: italic; color: var(--sand); }
+  p.lead {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.8;
+    max-width: 72ch;
+    margin-bottom: 1.5rem;
+  }
+  p.body-copy {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--smoke);
+    line-height: 1.9;
+    max-width: 68ch;
+    margin-bottom: 1.25rem;
+  }
+
+  /* ─── OWNERSHIP BAND ─── */
+  .ownership-band {
+    background: rgba(139,74,44,0.15);
+    border-top: 1px solid rgba(139,74,44,0.35);
+    border-bottom: 1px solid rgba(139,74,44,0.35);
+    padding: 4rem 3rem;
+  }
+  .ownership-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: start;
+  }
+  .ownership-block h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--sand);
+    margin-bottom: 0.75rem;
+  }
+  .ownership-block p {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--smoke);
+    line-height: 1.85;
+  }
+  .deed-ref {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    border: 1px solid rgba(196,136,58,0.3);
+    padding: 0.35rem 0.75rem;
+  }
+
+  /* ─── STORY ─── */
+  .story-section { background: var(--ink); }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 5rem;
+    align-items: start;
+  }
+  .story-image-placeholder {
+    position: relative;
+    background: linear-gradient(160deg, #2A3A50 0%, #1A2535 40%, #3A2D22 70%, #221B14 100%);
+    border: 1px solid rgba(212,196,160,0.1);
+    aspect-ratio: 3/4;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .story-image-caption {
+    padding: 1.5rem;
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    background: linear-gradient(to top, rgba(20,17,14,0.9), transparent);
+    width: 100%;
+  }
+  .story-image-placeholder svg {
+    position: absolute; bottom: 60px; left: 0; right: 0;
+  }
+
+  /* ─── ECOTOURISM ─── */
+  .eco-section {
+    background: linear-gradient(to bottom, var(--dark) 0%, #1A1510 100%);
+    border-top: 1px solid rgba(212,196,160,0.08);
+  }
+  .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+  }
+  .eco-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,196,160,0.08);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+  }
+  .eco-card:hover { background: rgba(255,255,255,0.06); }
+  .eco-card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+    display: block;
+    color: var(--ochre);
+    font-family: var(--serif);
+    font-style: italic;
+  }
+  .eco-card h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+  .eco-card p {
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--smoke);
+    line-height: 1.8;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline-section { background: var(--ink); }
+  .timeline {
+    margin-top: 3.5rem;
+    position: relative;
+    padding-left: 2rem;
+    border-left: 1px solid rgba(212,196,160,0.2);
+  }
+  .timeline-item {
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -2.4rem; top: 0.45rem;
+    width: 8px; height: 8px;
+    border: 1px solid var(--ochre);
+    background: var(--dark);
+    border-radius: 50%;
+  }
+  .timeline-year {
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 0.4rem;
+  }
+  .timeline-item h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .timeline-item p {
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--smoke);
+    line-height: 1.8;
+    max-width: 60ch;
+  }
+
+  /* ─── CORRIDOR ─── */
+  .corridor-section { background: var(--dark); border-top: 1px solid rgba(212,196,160,0.08); }
+  .corridor-map {
+    margin-top: 3rem;
+    background: rgba(74,122,140,0.08);
+    border: 1px solid rgba(74,122,140,0.2);
+    padding: 2.5rem;
+  }
+  .corridor-map svg { width: 100%; display: block; }
+
+  /* ─── ENGAGE ─── */
+  .engage-section {
+    background: linear-gradient(160deg, #2A1E14 0%, #1A2535 100%);
+    border-top: 1px solid rgba(212,196,160,0.1);
+  }
+  .engage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .engage-copy p {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--smoke);
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+    max-width: 56ch;
+  }
+  .cbp-notice {
+    margin-top: 2rem;
+    border-left: 2px solid var(--ochre);
+    padding: 1rem 0 1rem 1.5rem;
+  }
+  .cbp-notice .cbp-label {
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 0.5rem;
+  }
+  .cbp-notice p {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+  }
+  .cbp-notice a {
+    color: var(--sky);
+    text-decoration: none;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+  .cbp-notice a:hover { text-decoration: underline; }
+
+  /* Contact form side */
+  .engage-form h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 1.75rem;
+  }
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+  .form-group label {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,196,160,0.15);
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 300;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: rgba(196,136,58,0.5);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--ink); }
+  .form-submit {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--sand);
+    border: none;
+    padding: 1rem 2.25rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--cream); }
+  .form-note {
+    margin-top: 1rem;
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    color: var(--smoke);
+    opacity: 0.6;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 60px; height: 1px;
+    background: var(--ochre);
+    margin: 2rem 0;
+  }
+
+  /* ─── PULL QUOTE ─── */
+  .pull-quote {
+    border-left: 2px solid var(--ochre);
+    padding: 1rem 0 1rem 2rem;
+    margin: 2.5rem 0;
+  }
+  .pull-quote p {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.6;
+    max-width: 55ch;
+  }
+  .pull-quote cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-style: normal;
+    color: var(--ochre);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0C0A08;
+    padding: 3rem;
+    border-top: 1px solid rgba(212,196,160,0.08);
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: start;
+    gap: 2rem; flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--sand);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.25rem;
+  }
+  .footer-sub {
+    font-family: var(--sans);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    line-height: 1.9;
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+  }
+  .footer-col h4 {
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--smoke);
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+  }
+  .footer-bottom {
+    max-width: 1100px; margin: 2.5rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(212,196,160,0.08);
+    font-family: var(--sans);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(184,175,163,0.4);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * { animation: fadeUp 1s ease both; }
+  .hero-institute  { animation-delay: 0.1s; }
+  .hero-overline   { animation-delay: 0.25s; }
+  .hero-title      { animation-delay: 0.45s; }
+  .hero-subtitle   { animation-delay: 0.65s; }
+  .hero-cta        { animation-delay: 0.85s; }
+
+  @media (max-width: 860px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 5rem 1.5rem; }
+    .ownership-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .story-grid { grid-template-columns: 1fr; }
+    .story-image-placeholder { aspect-ratio: 16/9; }
+    .eco-grid { grid-template-columns: 1fr; }
+    .engage-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-content { padding: 0 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+    .footer-inner { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <span class="nav-logo">Rio Grande Institute</span>
+    <span class="nav-sub">Public Policy Information Fund, Inc.</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#our-story">Story</a></li>
+    <li><a href="#ownership">The Bridge</a></li>
+    <li><a href="#ecotourism">Ecotourism</a></li>
+    <li><a href="#corridor">Corridor</a></li>
+    <li><a href="#engage">Engage</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="mountain-layer">
+    <svg viewBox="0 0 1440 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+      <path d="M0,280 L80,210 L160,240 L240,180 L320,220 L400,160 L480,200 L560,150 L640,190 L720,130 L800,175 L880,145 L960,180 L1040,155 L1120,195 L1200,160 L1280,200 L1360,175 L1440,210 L1440,420 L0,420 Z"
+            fill="#3A4E5A" opacity="0.6"/>
+      <path d="M0,310 L60,270 L120,295 L200,255 L280,280 L360,240 L440,268 L520,235 L600,260 L680,228 L760,255 L840,232 L920,258 L1000,240 L1080,265 L1160,245 L1240,268 L1320,250 L1440,275 L1440,420 L0,420 Z"
+            fill="#2E3C2A" opacity="0.7"/>
+      <path d="M0,350 L100,320 L200,338 L300,312 L400,330 L500,310 L600,328 L700,305 L800,322 L900,308 L1000,325 L1100,312 L1200,330 L1300,318 L1440,340 L1440,420 L0,420 Z"
+            fill="#1E1A14" opacity="0.9"/>
+      <path d="M0,390 Q360,370 720,380 Q1080,390 1440,375 L1440,420 L0,420 Z"
+            fill="#14110E"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-institute">Rio Grande Institute</div>
+    <div class="hero-overline">Heath Canyon · Brewster County, Texas</div>
+    <h1 class="hero-title">The Bridge<br>at <em>La Linda</em></h1>
+    <p class="hero-subtitle">We have kept the dream alive.</p>
+    <a href="#our-story" class="hero-cta">Our story ↓</a>
+  </div>
+</section>
+
+<!-- OWNERSHIP BAND -->
+<div class="ownership-band" id="ownership">
+  <div class="ownership-inner">
+    <div class="ownership-block">
+      <div class="section-label" style="margin-bottom:0.75rem;">Legal Title</div>
+      <h3>COLINDA owns the bridge.</h3>
+      <p>
+        Two surveyed parcels at Heath Canyon — encompassing the bridge deck, the north abutment, and the north bank of the Rio Grande to the international Gradient Boundary — are held in fee simple by COLINDA, a Texas general partnership formed between the Rio Grande Institute and Museo Maderas del Carmen, A.C.
+      </p>
+      <p style="margin-top:0.75rem;">
+        Title derives from a Warranty Deed executed March 15, 2004, confirmed by survey of record. The surrounding 671 acres transferred to the Texas Parks &amp; Wildlife Department in April 2025; both conveyances expressly exclude the COLINDA parcels.
+      </p>
+      <span class="deed-ref">Vol. 165, Pg. 366 · Brewster County · Doc. 66209</span>
+    </div>
+    <div class="ownership-block">
+      <div class="section-label" style="margin-bottom:0.75rem;">The Structure</div>
+      <h3>382 feet across an international river.</h3>
+      <p>
+        Authorized by Act of Congress (P.L. 87-525, 1962) and Army Corps of Engineers Permit DA-N-005-41-PERMIT-9, the one-lane bridge is the only crossing of the Rio Grande between Presidio and Del Rio — a span of 385 miles. It connected the ranching communities of Heath Canyon, Texas with the mining town of La Linda, Coahuila.
+      </p>
+      <p style="margin-top:0.75rem;">
+        The bridge has been closed to general traffic since July 30, 1997. The Rio Grande Institute and COLINDA have maintained stewardship of the structure ever since, honoring the commitments that accompanied that closure.
+      </p>
+      <span class="deed-ref">Survey · Vol. 228, Pg. 453 · RPLS #4425</span>
+    </div>
+  </div>
+</div>
+
+<!-- OUR STORY -->
+<section class="story-section" id="our-story">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div>
+        <div class="section-label">Who we are</div>
+        <h2 class="section-title">A binational partnership<br>born of <em>shared purpose.</em></h2>
+
+        <p class="lead">
+          The Rio Grande Institute was not founded by accident. It was founded because someone recognized that the Rio Grande does not divide the Chihuahuan Desert. It runs through the heart of it.
+        </p>
+
+        <p class="body-copy">
+          The Public Policy Information Fund, Inc. — a Texas nonprofit operating as the Rio Grande Institute — has worked to build understanding across the border through research, conservation advocacy, and public engagement. In 2005, the Institute joined with Museo Maderas del Carmen, A.C., a Mexican nonprofit rooted in the extraordinary landscape of the Sierra Madre Oriental, to form COLINDA — a Texas general partnership created to hold and steward the La Linda Bridge.
+        </p>
+
+        <p class="body-copy">
+          COLINDA's purpose is as simple as it is ambitious: to hold open the possibility that the 385-mile gap between the nearest international crossings might one day close — for wildlife, for people, and for the relationship between two nations that share one of the most significant ecological complexes on the continent.
+        </p>
+
+        <div class="pull-quote">
+          <p>"One of the largest and most significant ecological complexes in North America."</p>
+          <cite>Presidents Obama and Calderón · Joint Statement · May 19, 2010</cite>
+        </div>
+
+        <p class="body-copy">
+          Tyrus G. Fain, COLINDA's founder and managing partner, gave the last years of his life to this idea. He died November 30, 2012. We carry his work forward.
+        </p>
+
+        <p class="body-copy">
+          The dream did not die with Ty Fain. COLINDA holds title. The partnership holds. The bridge still stands.
+        </p>
+      </div>
+
+      <div>
+        <div class="story-image-placeholder">
+          <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,200 L50,155 L100,175 L150,135 L200,160 L250,120 L300,148 L350,128 L420,155 L420,240 L0,240 Z" fill="#2E3C2A" opacity="0.8"/>
+            <path d="M0,220 L60,200 L130,210 L200,195 L280,205 L360,198 L420,210 L420,240 L0,240 Z" fill="#1E1A14"/>
+            <circle cx="80"  cy="40"  r="1"   fill="white" opacity="0.6"/>
+            <circle cx="200" cy="25"  r="1.5" fill="white" opacity="0.8"/>
+            <circle cx="320" cy="55"  r="1"   fill="white" opacity="0.5"/>
+            <circle cx="150" cy="70"  r="0.8" fill="white" opacity="0.5"/>
+            <circle cx="380" cy="30"  r="1.2" fill="white" opacity="0.7"/>
+            <circle cx="50"  cy="90"  r="0.8" fill="white" opacity="0.4"/>
+            <circle cx="260" cy="80"  r="1"   fill="white" opacity="0.6"/>
+            <circle cx="340" cy="50"  r="14"  fill="#C4B88A" opacity="0.25"/>
+          </svg>
+          <div class="story-image-caption">
+            Sierra del Carmen · Heath Canyon, Texas<br>
+            <em style="font-style:italic;">[Photograph to be placed here]</em>
+          </div>
+        </div>
+
+        <div class="story-image-placeholder" style="margin-top:2px; aspect-ratio:4/3;">
+          <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40"  y1="120" x2="380" y2="120" stroke="rgba(212,196,160,0.3)" stroke-width="2"/>
+            <line x1="40"  y1="120" x2="40"  y2="155" stroke="rgba(212,196,160,0.2)" stroke-width="3"/>
+            <line x1="380" y1="120" x2="380" y2="155" stroke="rgba(212,196,160,0.2)" stroke-width="3"/>
+            <line x1="40"  y1="120" x2="40"  y2="100" stroke="rgba(212,196,160,0.15)" stroke-width="1.5"/>
+            <line x1="380" y1="120" x2="380" y2="100" stroke="rgba(212,196,160,0.15)" stroke-width="1.5"/>
+            <line x1="100" y1="120" x2="100" y2="105" stroke="rgba(212,196,160,0.12)" stroke-width="1"/>
+            <line x1="160" y1="120" x2="160" y2="105" stroke="rgba(212,196,160,0.12)" stroke-width="1"/>
+            <line x1="220" y1="120" x2="220" y2="105" stroke="rgba(212,196,160,0.12)" stroke-width="1"/>
+            <line x1="280" y1="120" x2="280" y2="105" stroke="rgba(212,196,160,0.12)" stroke-width="1"/>
+            <line x1="320" y1="120" x2="320" y2="105" stroke="rgba(212,196,160,0.12)" stroke-width="1"/>
+            <path d="M0,155 Q105,148 210,155 Q315,162 420,155 L420,200 L0,200 Z" fill="#1E3040" opacity="0.7"/>
+            <text x="210" y="180" text-anchor="middle" fill="rgba(123,168,196,0.5)" font-family="'Cormorant Garamond',serif" font-size="11" font-style="italic">Rio Grande</text>
+          </svg>
+          <div class="story-image-caption">
+            La Linda International Bridge · 382 ft · est. 1962<br>
+            <em style="font-style:italic;">[Photograph to be placed here]</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOTOURISM -->
+<section class="eco-section" id="ecotourism">
+  <div class="section-inner">
+    <div class="section-label">Commitment</div>
+    <h2 class="section-title">Ecotourism &amp; the<br><em>Sierra del Carmen.</em></h2>
+
+    <p class="lead">
+      From the outset, the Rio Grande Institute's stewardship of the La Linda Bridge has been inseparable from a commitment to ecotourism and the conservation of the Sierra del Carmen — the magnificent mountain range that rises on the Mexican side of the river directly opposite Heath Canyon.
+    </p>
+
+    <p class="body-copy">
+      This commitment is not incidental. When the U.S. Coast Guard suspended the bridge's removal requirement in the late 1990s, the suspension was conditioned on stewardship obligations — including the promotion of ecotourism as a sustainable and beneficial use of this remote and extraordinary landscape. COLINDA accepted those obligations and has honored them continuously.
+    </p>
+
+    <p class="body-copy">
+      The Sierra del Carmen is among the most biologically significant mountain ranges in northern Mexico. Rising dramatically above the Rio Grande floodplain, its limestone escarpments and pine-oak forests form the eastern anchor of a trans-boundary conservation corridor connecting Big Bend National Park, Big Bend Ranch State Park, and the vast protected reserves of Coahuila. The bridge is the only potential crossing in a 385-mile gap — and responsible ecotourism is the rationale that makes reopening it a public good, not merely a private interest.
+    </p>
+
+    <div class="eco-grid">
+      <div class="eco-card">
+        <span class="eco-card-icon">I.</span>
+        <h3>Wildlife corridor access</h3>
+        <p>Guided natural history tours of the Heath Canyon reach of the Rio Grande, offering access to one of the most remote stretches of the river and direct views of the Sierra del Carmen's dramatic limestone escarpments.</p>
+      </div>
+      <div class="eco-card">
+        <span class="eco-card-icon">II.</span>
+        <h3>Binational conservation</h3>
+        <p>Partnership with Museo Maderas del Carmen and coordination with CEMEX's El Carmen Nature Reserve — 130,000 hectares of rewilded Chihuahuan Desert on the Mexican side, including reintroduced bison herds whose first calves were born in 2023.</p>
+      </div>
+      <div class="eco-card">
+        <span class="eco-card-icon">III.</span>
+        <h3>Research &amp; education</h3>
+        <p>Support for scientific research on the biological and cultural heritage of the Big Bend–Río Bravo Natural Area of Binational Interest, formally recognized by both governments as a shared ecological patrimony.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="section-inner">
+    <div class="section-label">History</div>
+    <h2 class="section-title">Sixty years at<br><em>Heath Canyon.</em></h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-year">1962</div>
+        <h3>Congressional authorization</h3>
+        <p>P.L. 87-525 authorizes construction. Army Corps of Engineers Permit DA-N-005-41-PERMIT-9 issued October 30. The 382-foot, one-lane bridge links Heath Canyon, Texas with La Linda, Coahuila across the Rio Grande.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1997</div>
+        <h3>Closure to general traffic</h3>
+        <p>The bridge closes July 30, 1997. The U.S. Coast Guard suspends — but does not execute — a removal order, subject to stewardship conditions including ongoing ecotourism commitments. The National Parks Conservation Association assists in securing the suspension.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2004</div>
+        <h3>COLINDA acquires title</h3>
+        <p>Warranty Deed recorded March 15, 2004. Brewster County Deed Records, Vol. 165, Pg. 366, Doc. 66209. COLINDA assumes stewardship of the bridge and its obligations.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2005</div>
+        <h3>Partnership formed</h3>
+        <p>COLINDA is constituted as a Texas general partnership between the Public Policy Information Fund, Inc. (Rio Grande Institute) and Museo Maderas del Carmen, A.C. — a binational structure to match a binational mission.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2010 – 2011</div>
+        <h3>Presidential and secretarial recognition</h3>
+        <p>Presidents Obama and Calderón issue a joint statement recognizing the Big Bend–Río Bravo region as one of the continent's most significant ecological complexes. In October 2011, Secretary Salazar and his Mexican counterpart sign a formal Cooperative Action Plan for Conservation.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <h3>Surrounding land transfers to TPWD</h3>
+        <p>The surrounding 671 acres transfer to Texas Parks &amp; Wildlife Department in April 2025. Both conveyances expressly exclude the COLINDA parcels. The bridge and its title remain with COLINDA.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <h3>Rio Grande Institute reengages</h3>
+        <p>As border infrastructure proposals enter the Big Bend region, the Rio Grande Institute asserts COLINDA's ownership, its stewardship obligations, and its vision for La Linda as an anchor of binational conservation — and invites public engagement in defense of this irreplaceable landscape.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CORRIDOR -->
+<section class="corridor-section" id="corridor">
+  <div class="section-inner">
+    <div class="section-label">The larger picture</div>
+    <h2 class="section-title">One bridge.<br><em>Millions of acres.</em></h2>
+
+    <p class="lead">
+      The La Linda Bridge sits at the eastern end of the most significant trans-boundary conservation corridor in North America — a largely unbroken chain of protected land stretching from Big Bend Ranch State Park to the Maderas del Carmen Biosphere Reserve.
+    </p>
+
+    <p class="body-copy">
+      On the United States side, the corridor runs east from Big Bend Ranch State Park through Big Bend National Park, continues through Black Gap Wildlife Management Area (100,000 acres), past the Adams Ranch and the El Carmen Land and Conservation Company holdings (approximately 27,000 acres of private conservation land managed in coordination with CEMEX), and reaches the Rio Grande at Heath Canyon — where the La Linda Bridge stands. On the Mexican side, the CEMEX El Carmen Nature Reserve (130,000 hectares, with bison reintroduced beginning in 2000 and first calves born in 2023) connects directly to the Maderas del Carmen Biosphere Reserve (210,326 hectares). The bridge at La Linda is the only potential binational gateway in this entire corridor.
+    </p>
+
+    <div class="corridor-map">
+      <svg viewBox="0 0 980 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="carrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#7BA8C4" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+          <marker id="rarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#8B4A2C" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+        </defs>
+
+        <text x="10" y="38" font-family="'Montserrat',sans-serif" font-size="8" fill="#B8AFA3" letter-spacing="2">TEXAS (U.S.A.)</text>
+        <text x="10" y="185" font-family="'Montserrat',sans-serif" font-size="8" fill="#B8AFA3" letter-spacing="2">COAHUILA (MEXICO)</text>
+
+        <!-- River -->
+        <path d="M0,112 Q245,104 490,112 Q735,120 980,112" stroke="#4A7A8C" stroke-width="1.5" fill="none" stroke-dasharray="4 3" opacity="0.7"/>
+        <text x="490" y="128" font-family="'Cormorant Garamond',serif" font-size="9" font-style="italic" fill="#4A7A8C" text-anchor="middle">Río Bravo / Rio Grande</text>
+
+        <!-- US boxes -->
+        <rect x="10"  y="52" width="130" height="40" rx="2" fill="rgba(74,122,140,0.12)" stroke="#4A7A8C" stroke-width="0.5"/>
+        <text x="75"  y="69" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">Big Bend Ranch</text>
+        <text x="75"  y="82" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">State Park</text>
+
+        <rect x="155" y="52" width="130" height="40" rx="2" fill="rgba(74,122,140,0.12)" stroke="#4A7A8C" stroke-width="0.5"/>
+        <text x="220" y="69" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">Big Bend</text>
+        <text x="220" y="82" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">National Park</text>
+
+        <rect x="300" y="52" width="130" height="40" rx="2" fill="rgba(74,122,140,0.12)" stroke="#4A7A8C" stroke-width="0.5"/>
+        <text x="365" y="69" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">Black Gap WMA</text>
+        <text x="365" y="82" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">100,000 acres</text>
+
+        <rect x="445" y="52" width="145" height="40" rx="2" fill="rgba(74,122,140,0.12)" stroke="#4A7A8C" stroke-width="0.5"/>
+        <text x="517" y="66" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">Adams Ranch /</text>
+        <text x="517" y="78" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">El Carmen Land &amp; Cons.</text>
+        <text x="517" y="88" font-family="'Montserrat',sans-serif" font-size="6.5" fill="#B8AFA3" text-anchor="middle" letter-spacing="0.5">~27,000 acres</text>
+
+        <!-- Bridge marker -->
+        <rect x="607" y="92" width="72" height="26" rx="2" fill="rgba(139,74,44,0.4)" stroke="#8B4A2C" stroke-width="1"/>
+        <text x="643" y="102" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">LA LINDA</text>
+        <text x="643" y="113" font-family="'Montserrat',sans-serif" font-size="6" fill="#B8AFA3" text-anchor="middle" letter-spacing="0.5">BRIDGE</text>
+
+        <!-- MX boxes -->
+        <rect x="445" y="140" width="145" height="40" rx="2" fill="rgba(46,60,42,0.4)" stroke="#4A7A8C" stroke-width="0.5"/>
+        <text x="517" y="157" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">CEMEX El Carmen</text>
+        <text x="517" y="170" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">130,000 ha</text>
+
+        <rect x="605" y="140" width="165" height="40" rx="2" fill="rgba(46,60,42,0.4)" stroke="#4A7A8C" stroke-width="0.5"/>
+        <text x="687" y="157" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">Maderas del Carmen</text>
+        <text x="687" y="170" font-family="'Montserrat',sans-serif" font-size="7" fill="#D4C4A0" text-anchor="middle" letter-spacing="0.5">Biosphere Reserve · 210,326 ha</text>
+
+        <!-- US flow arrows -->
+        <line x1="140" y1="72" x2="153" y2="72" stroke="#7BA8C4" stroke-width="0.75" marker-end="url(#carrow)" opacity="0.6"/>
+        <line x1="285" y1="72" x2="298" y2="72" stroke="#7BA8C4" stroke-width="0.75" marker-end="url(#carrow)" opacity="0.6"/>
+        <line x1="430" y1="72" x2="443" y2="72" stroke="#7BA8C4" stroke-width="0.75" marker-end="url(#carrow)" opacity="0.6"/>
+        <line x1="590" y1="72" x2="605" y2="96" stroke="#8B4A2C" stroke-width="1" marker-end="url(#rarrow)" opacity="0.8"/>
+        <!-- MX arrows -->
+        <line x1="605" y1="118" x2="592" y2="142" stroke="#8B4A2C" stroke-width="1" marker-end="url(#rarrow)" opacity="0.8"/>
+        <line x1="770" y1="160" x2="783" y2="160" stroke="#7BA8C4" stroke-width="0.75" marker-end="url(#carrow)" opacity="0.6"/>
+
+        <!-- TPWD note -->
+        <text x="517" y="108" font-family="'Montserrat',sans-serif" font-size="6.5" fill="#7BA8C4" text-anchor="middle" letter-spacing="0.5">→ TPWD 2025</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGE -->
+<section class="engage-section" id="engage">
+  <div class="section-inner">
+    <div class="section-label">Engage</div>
+    <h2 class="section-title">The bridge still stands.<br><em>So do we.</em></h2>
+
+    <div class="engage-grid">
+      <div class="engage-copy">
+        <p>
+          The Rio Grande Institute and COLINDA are actively engaged with federal and state agencies regarding the future of the La Linda Bridge and the broader question of infrastructure in the Big Bend borderlands. We welcome dialogue with researchers, conservationists, landowners, journalists, and government counterparts.
+        </p>
+        <p>
+          The Big Bend region is one of the natural wonders of North America — a landscape of extraordinary ecological, cultural, and scientific significance. If you share our commitment to protecting it, we want to hear from you.
+        </p>
+        <p>
+          Support the Rio Grande Institute's efforts to protect the wonder that is the Big Bend region — and to keep alive the vision of a conservation corridor linking millions of acres across an international border.
+        </p>
+
+        <div class="cbp-notice">
+          <div class="cbp-label">Urgent · Public Comment Period</div>
+          <p>CBP is accepting public comment on Big Bend border infrastructure proposals through <strong>April 6, 2026.</strong></p>
+          <p>Write to: <a href="mailto:BigBendComments@cbp.dhs.gov">BigBendComments@cbp.dhs.gov</a></p>
+        </div>
+      </div>
+
+      <div class="engage-form">
+        <h3>Get in touch.</h3>
+        <div class="form-group">
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="f-email">Email address</label>
+          <input type="email" id="f-email" name="email" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="f-interest">I am reaching out as a…</label>
+          <select id="f-interest" name="interest">
+            <option value="">— Select —</option>
+            <option>Conservationist / Researcher</option>
+            <option>Journalist / Media</option>
+            <option>Landowner / Neighbor</option>
+            <option>Government / Agency</option>
+            <option>Supporter / Donor</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" placeholder="Tell us how you'd like to engage…"></textarea>
+        </div>
+        <button type="button" class="form-submit" onclick="handleSubmit()">Send message →</button>
+        <p class="form-note">This form will be connected to our inbox shortly. In the meantime, responses are welcomed at the CBP comment address above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Rio Grande Institute</div>
+      <div class="footer-sub">
+        Public Policy Information Fund, Inc.<br>
+        A Texas Nonprofit · 501(c)(3)<br>
+        Austin, Texas<br>
+        <br>
+        COLINDA · A Texas General Partnership<br>
+        Heath Canyon · Brewster County, Texas
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Legal Record</h4>
+      <ul>
+        <li>Warranty Deed, Vol. 165, Pg. 366</li>
+        <li>Survey, Vol. 228, Pg. 453</li>
+        <li>RPLS #4425 · Feb. 1, 2008</li>
+        <li>P.L. 87-525 (1962)</li>
+        <li>Army Corps Permit DA-N-005-41</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>The Corridor</h4>
+      <ul>
+        <li>Big Bend Ranch State Park</li>
+        <li>Big Bend National Park</li>
+        <li>Black Gap WMA · 100,000 ac</li>
+        <li>Adams Ranch / El Carmen · ~27,000 ac</li>
+        <li>CEMEX El Carmen · 130,000 ha</li>
+        <li>Maderas del Carmen · 210,326 ha</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Deadlines</h4>
+      <ul>
+        <li style="color:var(--ochre); font-family:var(--sans); font-size:0.75rem; letter-spacing:0.05em;">CBP Comment: April 6, 2026</li>
+        <li><a href="mailto:BigBendComments@cbp.dhs.gov" style="color:var(--sky); text-decoration:none; font-family:var(--sans); font-size:0.65rem; letter-spacing:0.04em;">BigBendComments@cbp.dhs.gov</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Public Policy Information Fund, Inc. d/b/a Rio Grande Institute · COLINDA</span>
+    <span>In memory of Tyrus G. Fain, 1940–2012</span>
+  </div>
+</footer>
+
+<script>
+// Scroll fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.eco-card, .timeline-item, .ownership-block').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+
+// Form handler (placeholder until Formspree is wired in)
+function handleSubmit() {
+  const name  = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg   = document.getElementById('f-message').value.trim();
+  if (!name || !email) {
+    alert('Please enter your name and email address.');
+    return;
+  }
+  // Build a mailto fallback until Formspree endpoint is added
+  const subject = encodeURIComponent('Rio Grande Institute — Inquiry from ' + name);
+  const body    = encodeURIComponent(msg + '\n\nReply to: ' + email);
+  window.location.href = 'mailto:info@riograndeinstitute.org?subject=' + subject + '&body=' + body;
+}
+</script>
+
+</body>
+</html>
